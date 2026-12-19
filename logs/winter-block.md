@@ -1,0 +1,73 @@
+# Winter block log
+
+## WB0 day 1 — 19 Dec 2026 (session ran past midnight)
+
+**Hours worked (excluding breaks):** ← 2:45 hrs
+**Energy at start:** 3/5
+
+### Session question
+"I'm back after a long gap. How should I resume?"
+**Answer:** Measure what's left with closed-book recall before rereading
+anything, re-cover the gaps on paper, then continue with the next item.
+
+### Recall: 1/4
+| Sentence | Mark | Error |
+|---|---|---|
+| OR can only turn bits on, never off | 0 | wrote that OR can reset a bit: the opposite |
+| Set/clear idempotent, toggle not | ½ | missed that set and clear are safe to repeat |
+| Mask is as wide as its type | 0 | wrote "8 bits" |
+| Set and toggle agree only from 0 | ½ | condition right, reason missing |
+
+### Re-cover on paper
+- Table A (OR can't clear): correct
+- Table B (mask width): 2/3. Wrong: thought a hand-typed `0xEF` leaves bits
+  8–31 alone. It is really `0x000000EF`, so AND **clears** bits 8–31.
+  **Mask width is still not solid. Recall it again next session.**
+- Table C (set vs toggle on re-init): correct
+  - Toggle's result depends on the previous value; set's doesn't. After reset the
+    bit is 0, so toggle happens to match set. The second init run flips it back off.
+
+### Drill 2A: 11.5/15 (first attempt)
+- 1–6, 8, 10–13 correct
+- #7 ½: a function *returns a pointer*, it doesn't "point to"
+- #9 0: f is an **array** of 4 pointers to functions, not a function
+- #14, #15 0: blank, forgot volatile
+- Retries: #9 ½ (missed "to functions": a pointer can't take input),
+  #14 1, #15 ½ (said "constant but changeable")
+- **Said them out loud:** ← yes / no
+
+**Lesson from #15:** `const` doesn't mean the value never changes. It means I
+can't write to it through this name. `volatile const` = hardware changes it,
+I only read it: a status register.
+
+**Error pattern seen again:** saying a pointer "takes input". Only functions
+take input. This is the comparing-different-kinds-of-thing mistake.
+
+### Toolchain session: DONE (outstanding since October)
+| Tool | Version | Job |
+|---|---|---|
+| arm-none-eabi-gcc (+ binutils) | 14.2.1 | compile and link C for the ARM chip |
+| OpenOCD | 0.12.0 | talks to the ST-LINK, loads programs, controls the CPU |
+| gdb-multiarch | 17.1 | debugger, connects to OpenOCD on port 3333 |
+| usbipd-win | 5.3.0 | passes the ST-LINK's USB from Windows into WSL |
+
+**Success checks:**
+- `lsusb`: `0483:374b STMicroelectronics ST-LINK/V2.1`
+- OpenOCD: `Target voltage: 3.247989`, `Cortex-M4 r0p1 processor detected`,
+  `6 breakpoints, 4 watchpoints`, listening on port 3333. Works without sudo.
+
+**Blockers fixed on the way (not toolchain):**
+- Forgot the WSL password: reset via `wsl -d Ubuntu-26.04 -u root` → `passwd hpsh`
+- Broken apt (interrupted `libheif` upgrade): fixed with `sudo apt --fix-broken install`
+
+**Commands to remember:**
+- After every replug or restart (PowerShell): `usbipd attach --wsl --busid 2-4`
+- Check the chip: `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` (Ctrl+C to stop)
+
+### Also done
+- `logs/week-07.md` written and committed: Drills 1A–1D (19/20, 12/12, 3/3, 4/5)
+
+### Next
+WB0 day 2: recall → Drill 2B → Drill 2C → Part B redo → "Explained": the toolchain chain.
+Day 3: W08 gate retest, 8/10.
+Open: pick one meaning of "mask" (shifted or unshifted) before GPIO work.
