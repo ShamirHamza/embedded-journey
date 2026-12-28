@@ -85,5 +85,6 @@ RM0390 drill, RCC_AHB1ENR: 3/3 in 8 min
 LD2 lit from registers using GDB + OpenOCD
 RCC_AHB1ENR = 0x00000001, GPIOA_MODER = 0xA8000400, GPIOA_ODR = 0x00000020
 Lesson: = overwrites all 32 bits, and would have cut off the debug pins
-Hours: __
+Hours: 4 hrs
+PB6 paper drill: registers 2/3, addresses 2/2, values 2/3
 Next: boot process, startup.c and linker.ld
