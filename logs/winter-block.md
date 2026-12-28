@@ -78,3 +78,12 @@ Repaired: Q2, Q3, Q4, Q6, Q8, Q10
 Weakest: Q8 volatile, Q10 array length
 Hours: 2 hours
 Next: fresh retest, 10 new questions, 8 to pass
+
+28 Dec, WB0 closed, WB1 started
+Fresh gate retest: 8.4/10, PASSED (2 Nov 3.5, 25 Dec 5)
+RM0390 drill, RCC_AHB1ENR: 3/3 in 8 min
+LD2 lit from registers using GDB + OpenOCD
+RCC_AHB1ENR = 0x00000001, GPIOA_MODER = 0xA8000400, GPIOA_ODR = 0x00000020
+Lesson: = overwrites all 32 bits, and would have cut off the debug pins
+Hours: __
+Next: boot process, startup.c and linker.ld
