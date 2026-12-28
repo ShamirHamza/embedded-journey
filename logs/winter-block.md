@@ -71,3 +71,10 @@ take input. This is the comparing-different-kinds-of-thing mistake.
 WB0 day 2: recall → Drill 2B → Drill 2C → Part B redo → "Explained": the toolchain chain.
 Day 3: W08 gate retest, 8/10.
 Open: pick one meaning of "mask" (shifted or unshifted) before GPIO work.
+
+25-28 Dec, WB0 day 3
+Gate retest: 5/10, not passed (2 Nov: 3.5/10)
+Repaired: Q2, Q3, Q4, Q6, Q8, Q10
+Weakest: Q8 volatile, Q10 array length
+Hours: 2 hours
+Next: fresh retest, 10 new questions, 8 to pass
