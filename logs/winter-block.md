@@ -88,3 +88,11 @@ Lesson: = overwrites all 32 bits, and would have cut off the debug pins
 Hours: 4 hrs
 PB6 paper drill: registers 2/3, addresses 2/2, values 2/3
 Next: boot process, startup.c and linker.ld
+
+31 Dec, WB1: how the chip starts
+PC8 paper drill, with steps: registers 2/3, addresses 2/3, values 2/3
+Read flash: 0x08000000 = 200004b8, 0x08000004 = 080025a5
+First word -> msp (RAM, stack). Second word -> pc (flash, code)
+Mistake: swapped msp and pc by following the screen order
+Hours: 1 Hr
+Next: vector table, linker.ld, startup.c
