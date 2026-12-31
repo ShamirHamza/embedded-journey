@@ -96,3 +96,12 @@ First word -> msp (RAM, stack). Second word -> pc (flash, code)
 Mistake: swapped msp and pc by following the screen order
 Hours: 1 Hr
 Next: vector table, linker.ld, startup.c
+
+1 Jan, WB1: first own program on the chip
+PB10 paper drill, without steps: 9/9
+Start-up recall: 1/2 (pc: added the 1 instead of removing it)
+Wrote startup.c and linker.ld, flashed with OpenOCD, Verified OK
+LD2 comes on after power-off, no debugger
+Hours: 3 hrs
+Next: .data and .bss
+What must my program put at the start of flash? - My program must put the vector table at the start of flash: first the starting stack address, then the address of Reset_Handler.

@@ -17,3 +17,6 @@ notes/datasheets/
 # compiled binaries
 bin/
 *.s
+
+*.o
+*.elf
